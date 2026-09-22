@@ -6,26 +6,41 @@ import { useAuth } from '@/auth/AuthProvider';
 import { StateBadge } from '@/components/StateBadge';
 import { Thread } from '@/components/Thread';
 import { EmptyState, ErrorState, Pagination, Panel, Skeleton } from '@/components/ui';
-import { useUserNotifications } from '@/hooks/useApi';
+import { useMyNotifications, useUserNotifications } from '@/hooks/useApi';
 import { fmtDateTime } from '@/lib/format';
 import { useStateStream } from '@/realtime/socket';
 
-export function Inbox({ userId }: { userId: string }) {
+/**
+ * Shows a user's notifications. Either an ops view of someone else's inbox
+ * (`userId`), or the signed-in end user's own (`me`) — same UI, different data
+ * source, since the ops and self-service APIs are separate endpoints with
+ * separate role gates (see src/portal/). Row links to the detail page only
+ * appear in ops mode: that page is ADMIN/OPERATOR/SERVICE-only.
+ */
+type InboxProps = { userId: string; me?: false } | { userId?: undefined; me: true };
+
+export function Inbox(props: InboxProps) {
   const { t } = useTranslation();
   const { role } = useAuth();
   const qc = useQueryClient();
   const [page, setPage] = useState(1);
-  const { data, error, isPending, refetch, isPlaceholderData } = useUserNotifications(userId, page);
+  const opsQuery = useUserNotifications(props.userId ?? '', page, { enabled: !props.me });
+  const myQuery = useMyNotifications(page, { enabled: props.me === true });
+  const { data, error, isPending, refetch, isPlaceholderData } = props.me ? myQuery : opsQuery;
 
-  // Only ADMIN and OPERATOR may subscribe; other roles poll instead.
-  const canStream = role === 'ADMIN' || role === 'OPERATOR';
+  // Only ADMIN and OPERATOR may subscribe to someone else's stream; the portal
+  // has no socket access at all (the dashboard gateway is ops-only) — both fall
+  // back to the 30s poll above.
+  const canStream = !props.me && (role === 'ADMIN' || role === 'OPERATOR');
   const timer = useRef<number | undefined>(undefined);
+  const invalidateKey = props.me ? ['me', 'notifications'] : ['user', props.userId, 'notifications'];
+  // canStream is always false in `me` mode, so this scope is never actually used — see above.
   const status = useStateStream(
-    { userId },
+    { userId: props.userId ?? '' },
     () => {
       // A notification moves through several states in milliseconds: coalesce into one refetch.
       window.clearTimeout(timer.current);
-      timer.current = window.setTimeout(() => void qc.invalidateQueries({ queryKey: ['user', userId, 'notifications'] }), 400);
+      timer.current = window.setTimeout(() => void qc.invalidateQueries({ queryKey: invalidateKey }), 400);
     },
     canStream,
   );
@@ -33,7 +48,13 @@ export function Inbox({ userId }: { userId: string }) {
   return (
     <Panel>
       <p className="border-b border-line px-4 py-2.5 text-sm text-ink3" role="status">
-        {status === 'live' ? t('inbox.live') : status === 'connecting' ? t('inbox.connecting') : t('inbox.polling')}
+        {props.me
+          ? t('inbox.myPolling')
+          : status === 'live'
+            ? t('inbox.live')
+            : status === 'connecting'
+              ? t('inbox.connecting')
+              : t('inbox.polling')}
       </p>
       {isPending ? (
         <Skeleton lines={6} />
@@ -57,10 +78,14 @@ export function Inbox({ userId }: { userId: string }) {
               <tbody>
                 {data.data.map((n) => (
                   <tr key={n.id} className="border-b border-line last:border-0 hover:bg-sunken">
-                    <td className="px-4 py-2.5">
-                      <Link to={`/notifications/${n.id}`} className="font-medium text-dye underline-offset-2 hover:underline">
-                        {n.event_type}
-                      </Link>
+                    <td className="px-4 py-2.5 font-medium">
+                      {props.me ? (
+                        n.event_type
+                      ) : (
+                        <Link to={`/notifications/${n.id}`} className="text-dye underline-offset-2 hover:underline">
+                          {n.event_type}
+                        </Link>
+                      )}
                     </td>
                     <td className="py-2.5 text-ink2">{t(`channels.${n.channel as 'sms'}`, { defaultValue: n.channel })}</td>
                     <td className="py-2.5">

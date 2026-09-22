@@ -11,9 +11,9 @@ import { rememberUser } from '@/lib/recentUsers';
 
 const TABS = [
   { to: '', key: 'inbox', end: true },
-  { to: 'preferences', key: 'preferences' },
-  { to: 'consent', key: 'consent' },
-  { to: 'privacy', key: 'privacy' },
+  { to: '/preferences', key: 'preferences' },
+  { to: '/consent', key: 'consent' },
+  { to: '/privacy', key: 'privacy' },
 ] as const;
 
 export default function UserWorkspace() {
@@ -34,7 +34,7 @@ export default function UserWorkspace() {
         {TABS.map((tab) => (
           <NavLink
             key={tab.key}
-            to={tab.to}
+            to={`/users/${userId}${tab.to}`}
             end={'end' in tab}
             className={({ isActive }) =>
               `-mb-px border-b-2 px-3.5 py-2 text-base ${isActive ? 'border-dye font-medium text-ink' : 'border-transparent text-ink2 hover:text-ink'}`

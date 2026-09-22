@@ -8,6 +8,7 @@ import { StateBadge } from '@/components/StateBadge';
 import { Thread } from '@/components/Thread';
 import { Button, CopyText, ErrorState, PageHeader, Panel, Skeleton, toast } from '@/components/ui';
 import { keys, useInvalidatingMutation, useNotification } from '@/hooks/useApi';
+import { errorMessage } from '@/lib/errors';
 import { fmtDateTime, fmtMs, shortId } from '@/lib/format';
 import { toneOf } from '@/components/status';
 
@@ -78,7 +79,7 @@ export default function NotificationPage() {
   const { id = '' } = useParams();
   const { data: n, error, isPending, refetch } = useNotification(id);
   const canMarkRead = useCan('markRead');
-  const markRead = useInvalidatingMutation(() => ep.notifications.markRead(id), [keys.notification(id)]);
+  const markRead = useInvalidatingMutation((userId: string) => ep.notifications.markRead(id, userId), [keys.notification(id)]);
 
   if (isPending) return <Skeleton lines={8} />;
   if (error || !n) return <ErrorState error={error} onRetry={() => void refetch()} />;
@@ -96,7 +97,12 @@ export default function NotificationPage() {
             <Button
               icon="check"
               busy={markRead.isPending}
-              onClick={() => markRead.mutate(undefined, { onSuccess: () => toast(t('notification.markedRead')), onError: () => toast(t('errors.generic'), 'bad') })}
+              onClick={() =>
+                markRead.mutate(n.user_id, {
+                  onSuccess: () => toast(t('notification.markedRead')),
+                  onError: (e) => toast(errorMessage(t, e).text, 'bad'),
+                })
+              }
             >
               {t('notification.markRead')}
             </Button>
@@ -116,9 +122,10 @@ export default function NotificationPage() {
           <Panel title={t('notification.details')}>
             <dl className="divide-y divide-line px-4">
               <Row label={t('notification.user')}>
-                <Link to={`/users/${n.user_id}`} className="tnum text-dye underline underline-offset-2">
-                  {n.user_id}
+                <Link to={`/users/${n.user_id}`} className="text-dye underline underline-offset-2">
+                  {n.user_name ?? n.user_id}
                 </Link>
+                {n.user_name && <p className="tnum text-sm text-ink3">{n.user_id}</p>}
               </Row>
               <Row label={t('notification.provider')}>{n.provider ?? '–'}</Row>
               {n.external_id && <Row label={t('notification.externalId')}><CopyText value={n.external_id} /></Row>}
