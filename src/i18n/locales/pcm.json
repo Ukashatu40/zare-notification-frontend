@@ -49,7 +49,9 @@
     "SERVICE": "Service",
     "ADMIN_hint": "Full access",
     "OPERATOR_hint": "Look only",
-    "SERVICE_hint": "Systems and integrations"
+    "SERVICE_hint": "Systems and integrations",
+    "USER": "You",
+    "USER_hint": "Your own account"
   },
   "login": {
     "title": "Enter Zare",
@@ -58,7 +60,8 @@
     "key": "Access key",
     "submit": "Enter",
     "submitting": "E dey enter…",
-    "restoring": "We dey bring your session back…"
+    "restoring": "We dey bring your session back…",
+    "portalLink": "You wan manage your own notifications instead? Enter here"
   },
   "status": {
     "CREATED": "Dem don create am",
@@ -210,9 +213,14 @@
   },
   "users": {
     "title": "Users",
-    "lead": "Open person inbox, preferences and permission. Di engine no get user search, so paste di user ID.",
-    "label": "User ID",
-    "open": "Open user",
+    "lead": "Find by name, or paste user ID.",
+    "searchPlaceholder": "Find by name or user ID…",
+    "colName": "Name",
+    "colMarket": "Market",
+    "colLanguage": "Language",
+    "colAccountType": "Account",
+    "noResults": "No user match “{{query}}”",
+    "noResultsHint": "Check di spelling, or paste di correct user ID.",
     "recent": "Wey you open recently",
     "noRecent": "Di users wey you open go show here until you close dis tab.",
     "invalid": "Dis one no look like user ID. Dem na UUID, like 36d89330-b487-4835-a231-197dc9834cae."
@@ -234,7 +242,8 @@
     "live": "Live: new notifications go show as dem dey come",
     "polling": "Your role no fit get live updates. Dis list dey refresh every 30 seconds.",
     "connecting": "E dey connect for live updates…",
-    "read": "Dem read am {{time}}"
+    "read": "Dem read am {{time}}",
+    "myPolling": "E dey refresh by itself"
   },
   "prefs": {
     "title": "Notification preferences",
@@ -449,5 +458,51 @@
     "off": "Dem don off am for dis user",
     "renderError": "We no fit build dis message: {{error}}",
     "result": "Wetin {{user}} go receive"
+  },
+  "portal": {
+    "appName": "Zare",
+    "tagline": "Your notifications, preferences and permission — everything for one place.",
+    "signIn": "Enter",
+    "signInLead": "Put your phone number or email. We go text or email you code make you enter — no password.",
+    "phoneTab": "Phone",
+    "emailTab": "Email",
+    "phoneLabel": "Phone number",
+    "phonePlaceholder": "+2348031234567",
+    "emailLabel": "Email address",
+    "emailPlaceholder": "you@example.com",
+    "sendCode": "Send code",
+    "sending": "E dey send…",
+    "codeSentTitle": "Put di code",
+    "codeSentToPhone": "We don send 6-digit code as SMS go {{identifier}}.",
+    "codeSentToEmail": "We don send 6-digit code as email go {{identifier}}.",
+    "codeLabel": "6-digit code",
+    "verify": "Enter",
+    "verifying": "E dey check…",
+    "resend": "Send new code",
+    "resendIn": "Send new code for {{seconds}}s",
+    "changeIdentifier": "Use another phone or email",
+    "back": "Back",
+    "invalidPhone": "Put phone number wey get country code, like +2348031234567",
+    "invalidEmail": "Put correct email address",
+    "invalidCode": "Put di 6-digit code",
+    "nav": {
+      "inbox": "Inbox",
+      "preferences": "Preferences",
+      "consent": "Permission"
+    },
+    "signOut": "Comot",
+    "opsLink": "Ops console sign-in",
+    "noAccount": "New person?",
+    "signupLink": "Create account",
+    "signUp": "Create your account",
+    "signUpLead": "Tell us your name and phone number or email. We go text or email you code make you confirm am.",
+    "haveAccount": "You don get account already?",
+    "loginLink": "Enter",
+    "nameLabel": "Full name",
+    "namePlaceholder": "Ada Lovelace",
+    "invalidName": "Put your name (at least 2 letters)",
+    "marketLabel": "Market",
+    "marketIN": "India",
+    "marketNG": "Nigeria"
   }
 }

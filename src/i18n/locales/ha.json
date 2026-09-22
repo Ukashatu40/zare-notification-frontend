@@ -49,7 +49,9 @@
     "SERVICE": "Service",
     "ADMIN_hint": "Cikakken iko",
     "OPERATOR_hint": "Dubawa kawai",
-    "SERVICE_hint": "Tsare-tsare da haɗe-haɗe"
+    "SERVICE_hint": "Tsare-tsare da haɗe-haɗe",
+    "USER": "Kai",
+    "USER_hint": "Asusunku"
   },
   "login": {
     "title": "Shiga Zare",
@@ -58,7 +60,8 @@
     "key": "Makullin shiga",
     "submit": "Shiga",
     "submitting": "Ana shiga…",
-    "restoring": "Ana dawo da zamanka…"
+    "restoring": "Ana dawo da zamanka…",
+    "portalLink": "Kana son sarrafa sanarwarka ne kai kaɗai? Shiga a nan"
   },
   "status": {
     "CREATED": "An ƙirƙira",
@@ -210,9 +213,14 @@
   },
   "users": {
     "title": "Masu amfani",
-    "lead": "Buɗe akwatin sanarwa, zaɓuɓɓuka da izinin wani mutum. Tsarin ba shi da nemar mai amfani, don haka manna lambar mai amfani (ID).",
-    "label": "Lambar mai amfani (ID)",
-    "open": "Buɗe mai amfani",
+    "lead": "Nema da suna, ko manna lambar mai amfani (ID).",
+    "searchPlaceholder": "Nema da suna ko lambar mai amfani…",
+    "colName": "Suna",
+    "colMarket": "Kasuwa",
+    "colLanguage": "Harshe",
+    "colAccountType": "Nau'in asusu",
+    "noResults": "Babu wanda ya dace da “{{query}}”",
+    "noResultsHint": "Duba rubutun, ko manna ainihin lambar mai amfani.",
     "recent": "Waɗanda aka buɗe kwanan nan",
     "noRecent": "Masu amfani da ka buɗe za su bayyana a nan har sai ka rufe wannan shafi.",
     "invalid": "Wannan bai yi kama da lambar mai amfani ba. UUID ce, kamar 36d89330-b487-4835-a231-197dc9834cae."
@@ -234,7 +242,8 @@
     "live": "Kai tsaye: sababbin sanarwa suna bayyana da zarar sun iso",
     "polling": "Matsayinka ba zai iya samun sabuntawa kai tsaye ba. Ana sabunta wannan jeri bayan kowane sakan 30.",
     "connecting": "Ana haɗawa don sabuntawa kai tsaye…",
-    "read": "An karanta {{time}}"
+    "read": "An karanta {{time}}",
+    "myPolling": "Yana sabuntawa kai tsaye"
   },
   "prefs": {
     "title": "Zaɓuɓɓukan sanarwa",
@@ -449,5 +458,51 @@
     "off": "An kashe wa wannan mai amfani",
     "renderError": "Ba a iya shirya wannan saƙon ba: {{error}}",
     "result": "Abin da {{user}} zai karɓa"
+  },
+  "portal": {
+    "appName": "Zare",
+    "tagline": "Sanarwarka, zaɓuɓɓukanka da izininka — duka a wuri ɗaya.",
+    "signIn": "Shiga",
+    "signInLead": "Shigar da lambar wayarka ko imel ɗinka. Za mu aiko maka lambar shiga ta SMS ko imel — babu buƙatar kalmar sirri.",
+    "phoneTab": "Waya",
+    "emailTab": "Imel",
+    "phoneLabel": "Lambar waya",
+    "phonePlaceholder": "+2348031234567",
+    "emailLabel": "Adireshin imel",
+    "emailPlaceholder": "kai@example.com",
+    "sendCode": "Aika lamba",
+    "sending": "Ana aikawa…",
+    "codeSentTitle": "Shigar da lambar",
+    "codeSentToPhone": "Mun aika lambar lamba shida ta SMS zuwa {{identifier}}.",
+    "codeSentToEmail": "Mun aika lambar lamba shida ta imel zuwa {{identifier}}.",
+    "codeLabel": "Lambar lamba shida",
+    "verify": "Shiga",
+    "verifying": "Ana dubawa…",
+    "resend": "Aika sabuwar lamba",
+    "resendIn": "Aika sabuwar lamba bayan sakan {{seconds}}",
+    "changeIdentifier": "Yi amfani da wata waya ko imel",
+    "back": "Baya",
+    "invalidPhone": "Shigar da lambar waya tare da lambar ƙasa, misali +2348031234567",
+    "invalidEmail": "Shigar da adireshin imel mai inganci",
+    "invalidCode": "Shigar da lambar lamba shida",
+    "nav": {
+      "inbox": "Akwatin sanarwa",
+      "preferences": "Zaɓuɓɓuka",
+      "consent": "Izini"
+    },
+    "signOut": "Fita",
+    "opsLink": "Shiga cibiyar sarrafawa",
+    "noAccount": "Sabon zuwa?",
+    "signupLink": "Ƙirƙiri asusu",
+    "signUp": "Ƙirƙiri asusunka",
+    "signUpLead": "Faɗa mana sunanka da lambar wayarka ko imel ɗinka. Za mu aiko maka lambar tabbatarwa ta SMS ko imel.",
+    "haveAccount": "Kana da asusu tuni?",
+    "loginLink": "Shiga",
+    "nameLabel": "Cikakken suna",
+    "namePlaceholder": "Ada Lovelace",
+    "invalidName": "Shigar da sunanka (aƙalla haruffa 2)",
+    "marketLabel": "Kasuwa",
+    "marketIN": "Indiya",
+    "marketNG": "Najeriya"
   }
 }

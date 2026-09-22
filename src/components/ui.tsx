@@ -72,8 +72,13 @@ export function Field({
   );
 }
 
-export function TextInput({ invalid, className = '', ...rest }: InputHTMLAttributes<HTMLInputElement> & { invalid?: boolean }) {
-  return <input {...rest} aria-invalid={invalid || undefined} className={`${CONTROL} ${invalid ? 'border-bad' : ''} ${className}`} />;
+export function TextInput({
+  invalid,
+  className = '',
+  ref,
+  ...rest
+}: InputHTMLAttributes<HTMLInputElement> & { invalid?: boolean; ref?: import('react').Ref<HTMLInputElement> }) {
+  return <input ref={ref} {...rest} aria-invalid={invalid || undefined} className={`${CONTROL} ${invalid ? 'border-bad' : ''} ${className}`} />;
 }
 
 export function Select({ invalid, className = '', children, ...rest }: SelectHTMLAttributes<HTMLSelectElement> & { invalid?: boolean }) {

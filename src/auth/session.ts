@@ -1,7 +1,7 @@
 import { z } from 'zod';
 import { session as tab } from '@/lib/storage';
 
-export type Role = 'ADMIN' | 'OPERATOR' | 'SERVICE';
+export type Role = 'ADMIN' | 'OPERATOR' | 'SERVICE' | 'USER';
 
 export interface Session {
   accessToken: string;
@@ -14,7 +14,7 @@ export interface Session {
 const REFRESH_KEY = 'nc.refresh';
 
 const claims = z.object({
-  role: z.enum(['ADMIN', 'OPERATOR', 'SERVICE']),
+  role: z.enum(['ADMIN', 'OPERATOR', 'SERVICE', 'USER']),
   exp: z.number(),
   typ: z.literal('access'),
 });

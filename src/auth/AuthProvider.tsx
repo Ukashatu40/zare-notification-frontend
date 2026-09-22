@@ -8,7 +8,8 @@ type Status = 'restoring' | 'anonymous' | 'authenticated';
 interface AuthValue {
   status: Status;
   role: Role | null;
-  signIn: (key: string, role: Role) => Promise<void>;
+  /** Ops sign-in only (static per-role key). End users sign in via OTP — see src/portal/. */
+  signIn: (key: string, role: Exclude<Role, 'USER'>) => Promise<void>;
   signOut: () => void;
 }
 
@@ -40,7 +41,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     };
   }, []);
 
-  const signIn = useCallback(async (key: string, role: Role) => {
+  const signIn = useCallback(async (key: string, role: Exclude<Role, 'USER'>) => {
     acceptTokens(await authApi.login(key, role));
   }, []);
   const signOut = useCallback(() => setSession(null), []);
@@ -71,9 +72,13 @@ export const PERMISSIONS = {
   dlqResolve: ['ADMIN'],
   audit: ['ADMIN', 'OPERATOR'],
   ingest: ['ADMIN', 'SERVICE'],
-  preferencesWrite: ['ADMIN', 'SERVICE'],
-  consentWrite: ['ADMIN', 'SERVICE'],
-  markRead: ['ADMIN', 'SERVICE'],
+  // USER may always write their OWN preferences/consent/read-state (the portal
+  // never passes another user's id — see src/portal/) — the backend enforces
+  // that on `/me/*` by construction, this just controls whether the shared
+  // Preferences/Consent components show their write controls at all.
+  preferencesWrite: ['ADMIN', 'SERVICE', 'USER'],
+  consentWrite: ['ADMIN', 'SERVICE', 'USER'],
+  markRead: ['ADMIN', 'SERVICE', 'USER'],
   erase: ['ADMIN'],
 } as const satisfies Record<string, readonly Role[]>;
 export type Permission = keyof typeof PERMISSIONS;

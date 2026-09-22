@@ -28,6 +28,43 @@ export const meta = z.object({
 });
 export type Meta = z.infer<typeof meta>;
 
+/* -------------------------------------------------------------------- users */
+
+// Deliberately no phone/email: the backend never sends contact details on this list.
+export const userSummary = z.object({
+  id: z.string(),
+  name: z.string(),
+  market: z.string(),
+  language: z.string(),
+  account_type: z.string(),
+  is_active: z.boolean(),
+  created_at: iso,
+});
+export type UserSummary = z.infer<typeof userSummary>;
+
+export const userList = z.object({ data: z.array(userSummary), meta });
+
+/* --------------------------------------------------------------------- me */
+
+// The end user's own profile (GET /me). Phone/email arrive already masked
+// server-side (e.g. "+91XXXX0720") — the client never sees the full value.
+export const myProfile = z.object({
+  id: z.string(),
+  name: z.string(),
+  market: z.string(),
+  language: z.string(),
+  phone: z.string(),
+  email: z.string(),
+});
+export type MyProfile = z.infer<typeof myProfile>;
+
+export const otpRequestResult = z.object({
+  request_id: z.string(),
+  expires_in_seconds: z.number(),
+  resend_after_seconds: z.number(),
+});
+export type OtpRequestResult = z.infer<typeof otpRequestResult>;
+
 /* ------------------------------------------------------------------ system */
 
 export const health = z.object({
@@ -101,6 +138,7 @@ export const notificationDetail = z.object({
   notification_id: z.string(),
   event_type: z.string(),
   user_id: z.string(),
+  user_name: nullableString.optional(),
   channel: z.string(),
   priority: z.number(),
   status: z.string(),
@@ -296,9 +334,10 @@ export const preview = z.object({
     z.object({
       channel: z.string(),
       enabled: z.boolean(),
-      subject: z.string().optional(),
-      title: z.string().optional(),
-      body: z.string().optional(),
+      // A channel with no template for this event renders null, not an omitted key.
+      subject: z.string().nullable().optional(),
+      title: z.string().nullable().optional(),
+      body: z.string().nullable().optional(),
       renderError: z.string().nullable().optional(),
     }),
   ),

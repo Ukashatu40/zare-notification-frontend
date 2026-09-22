@@ -1,6 +1,6 @@
 import { useState, type FormEvent } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Navigate, useLocation } from 'react-router-dom';
+import { Link, Navigate, useLocation } from 'react-router-dom';
 import { useAuth } from '@/auth/AuthProvider';
 import type { Role } from '@/auth/session';
 import { Wordmark } from '@/components/AppShell';
@@ -8,7 +8,8 @@ import { LanguageSwitcher, ThemeSwitcher } from '@/components/Preferences';
 import { Button, Field, TextInput } from '@/components/ui';
 import { errorMessage } from '@/lib/errors';
 
-const ROLES: Role[] = ['ADMIN', 'OPERATOR', 'SERVICE'];
+type OpsRole = Exclude<Role, 'USER'>;
+const ROLES: OpsRole[] = ['ADMIN', 'OPERATOR', 'SERVICE'];
 
 /** Stitch-resist rosettes, the mark of Kano's indigo dye pits, drawn as a repeating tile. */
 function Adire() {
@@ -43,7 +44,7 @@ export default function Login() {
   const { t } = useTranslation();
   const { status, signIn } = useAuth();
   const location = useLocation();
-  const [role, setRole] = useState<Role>('ADMIN');
+  const [role, setRole] = useState<OpsRole>('ADMIN');
   const [key, setKey] = useState('');
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -132,6 +133,12 @@ export default function Login() {
               </Button>
             </form>
           )}
+
+          <p className="text-sm">
+            <Link to="/portal/login" className="text-dye underline underline-offset-2">
+              {t('login.portalLink')}
+            </Link>
+          </p>
 
           <div className="space-y-2 border-t border-line pt-5">
             <LanguageSwitcher />

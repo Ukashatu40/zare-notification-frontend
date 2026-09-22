@@ -49,7 +49,9 @@
     "SERVICE": "Service",
     "ADMIN_hint": "Full access",
     "OPERATOR_hint": "Read-only",
-    "SERVICE_hint": "Systems and integrations"
+    "SERVICE_hint": "Systems and integrations",
+    "USER": "You",
+    "USER_hint": "Your own account"
   },
   "login": {
     "title": "Sign in to Zare",
@@ -58,7 +60,8 @@
     "key": "Access key",
     "submit": "Sign in",
     "submitting": "Signing in…",
-    "restoring": "Restoring your session…"
+    "restoring": "Restoring your session…",
+    "portalLink": "Managing your own notifications instead? Sign in here"
   },
   "status": {
     "CREATED": "Created",
@@ -210,9 +213,14 @@
   },
   "users": {
     "title": "Users",
-    "lead": "Open a person's inbox, preferences and consent. The engine has no user search, so paste a user ID.",
-    "label": "User ID",
-    "open": "Open user",
+    "lead": "Search by name, or paste a user ID.",
+    "searchPlaceholder": "Search by name or user ID…",
+    "colName": "Name",
+    "colMarket": "Market",
+    "colLanguage": "Language",
+    "colAccountType": "Account",
+    "noResults": "No users match “{{query}}”",
+    "noResultsHint": "Check the spelling, or paste the exact user ID.",
     "recent": "Recently opened",
     "noRecent": "Users you open appear here until you close this tab.",
     "invalid": "That doesn't look like a user ID. They are UUIDs, like 36d89330-b487-4835-a231-197dc9834cae."
@@ -234,7 +242,8 @@
     "live": "Live: new notifications appear as they arrive",
     "polling": "Your role can't get live updates. This list refreshes every 30 seconds.",
     "connecting": "Connecting for live updates…",
-    "read": "Read {{time}}"
+    "read": "Read {{time}}",
+    "myPolling": "Refreshes automatically"
   },
   "prefs": {
     "title": "Notification preferences",
@@ -449,5 +458,51 @@
     "off": "Turned off for this user",
     "renderError": "Couldn't build this message: {{error}}",
     "result": "What {{user}} would receive"
+  },
+  "portal": {
+    "appName": "Zare",
+    "tagline": "Your notifications, preferences and consent — all in one place.",
+    "signIn": "Sign in",
+    "signInLead": "Enter your phone number or email. We'll text or email you a code to sign in — no password needed.",
+    "phoneTab": "Phone",
+    "emailTab": "Email",
+    "phoneLabel": "Phone number",
+    "phonePlaceholder": "+2348031234567",
+    "emailLabel": "Email address",
+    "emailPlaceholder": "you@example.com",
+    "sendCode": "Send code",
+    "sending": "Sending…",
+    "codeSentTitle": "Enter the code",
+    "codeSentToPhone": "We sent a 6-digit code by SMS to {{identifier}}.",
+    "codeSentToEmail": "We sent a 6-digit code by email to {{identifier}}.",
+    "codeLabel": "6-digit code",
+    "verify": "Sign in",
+    "verifying": "Checking…",
+    "resend": "Send a new code",
+    "resendIn": "Send a new code in {{seconds}}s",
+    "changeIdentifier": "Use a different phone or email",
+    "back": "Back",
+    "invalidPhone": "Enter a phone number with a country code, e.g. +2348031234567",
+    "invalidEmail": "Enter a valid email address",
+    "invalidCode": "Enter the 6-digit code",
+    "nav": {
+      "inbox": "Inbox",
+      "preferences": "Preferences",
+      "consent": "Consent"
+    },
+    "signOut": "Sign out",
+    "opsLink": "Ops console sign-in",
+    "noAccount": "New here?",
+    "signupLink": "Create an account",
+    "signUp": "Create your account",
+    "signUpLead": "Tell us your name and a phone number or email. We'll text or email you a code to confirm it.",
+    "haveAccount": "Already have an account?",
+    "loginLink": "Sign in",
+    "nameLabel": "Full name",
+    "namePlaceholder": "Ada Lovelace",
+    "invalidName": "Enter your name (at least 2 characters)",
+    "marketLabel": "Market",
+    "marketIN": "India",
+    "marketNG": "Nigeria"
   }
 }

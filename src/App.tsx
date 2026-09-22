@@ -20,6 +20,13 @@ const SendEvent = lazy(() => import('@/pages/SendEvent'));
 const Preview = lazy(() => import('@/pages/Preview'));
 const System = lazy(() => import('@/pages/System'));
 
+const PortalLogin = lazy(() => import('@/portal/PortalLogin'));
+const PortalSignup = lazy(() => import('@/portal/PortalSignup'));
+const PortalShell = lazy(() => import('@/portal/PortalShell'));
+const PortalInbox = lazy(() => import('@/portal/PortalInbox'));
+const PortalPreferences = lazy(() => import('@/portal/PortalPreferences'));
+const PortalConsent = lazy(() => import('@/portal/PortalConsent'));
+
 const queryClient = new QueryClient({
   defaultOptions: {
     queries: {
@@ -32,11 +39,22 @@ const queryClient = new QueryClient({
 });
 
 function RequireAuth() {
-  const { status } = useAuth();
+  const { status, role } = useAuth();
   const location = useLocation();
   if (status === 'restoring') return <Skeleton lines={3} />;
   if (status === 'anonymous') return <Navigate to="/login" replace state={{ from: location.pathname + location.search }} />;
+  // A USER token has no ops routes to reach — every one of them 403s it. Send it home rather than showing chrome that only errors.
+  if (role === 'USER') return <Navigate to="/portal" replace />;
   return <AppShell />;
+}
+
+function RequirePortalAuth() {
+  const { status, role } = useAuth();
+  const location = useLocation();
+  if (status === 'restoring') return <Skeleton lines={3} />;
+  if (status === 'anonymous') return <Navigate to="/portal/login" replace state={{ from: location.pathname + location.search }} />;
+  if (role !== 'USER') return <Navigate to="/" replace />;
+  return <PortalShell />;
 }
 
 function Guard({ needs, children }: { needs: Permission; children: React.ReactNode }) {
@@ -58,6 +76,13 @@ export default function App() {
           <Suspense fallback={<Skeleton lines={3} />}>
             <Routes>
               <Route path="/login" element={<Login />} />
+              <Route path="/portal/login" element={<PortalLogin />} />
+              <Route path="/portal/signup" element={<PortalSignup />} />
+              <Route path="/portal" element={<RequirePortalAuth />}>
+                <Route index element={<PortalInbox />} />
+                <Route path="preferences" element={<PortalPreferences />} />
+                <Route path="consent" element={<PortalConsent />} />
+              </Route>
               <Route element={<RequireAuth />}>
                 <Route index element={<Home />} />
                 <Route path="live" element={<Guard needs="live"><Live /></Guard>} />
