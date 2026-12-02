@@ -118,6 +118,7 @@
     "unhealthy": "Tsarin yana da babbar matsala",
     "up": "Yana aiki",
     "down": "Ya tsaya",
+    "componentDegraded": "Yana fama",
     "uptime": "Yana aiki tun {{duration}}",
     "version": "Sigar {{version}}",
     "components": {

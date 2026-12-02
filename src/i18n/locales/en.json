@@ -118,6 +118,7 @@
     "unhealthy": "The engine has a serious problem",
     "up": "Working",
     "down": "Down",
+    "componentDegraded": "Struggling",
     "uptime": "Running for {{duration}}",
     "version": "Version {{version}}",
     "components": {

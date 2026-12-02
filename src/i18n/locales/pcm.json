@@ -118,6 +118,7 @@
     "unhealthy": "Di engine get big wahala",
     "up": "E dey work",
     "down": "E don stop",
+    "componentDegraded": "E dey struggle",
     "uptime": "E don dey run for {{duration}}",
     "version": "Version {{version}}",
     "components": {

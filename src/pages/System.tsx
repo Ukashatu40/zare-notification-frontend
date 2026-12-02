@@ -44,17 +44,25 @@ export default function System() {
               {Object.entries(data.components)
                 .toSorted(([a], [b]) => KNOWN.indexOf(a as (typeof KNOWN)[number]) - KNOWN.indexOf(b as (typeof KNOWN)[number]))
                 .map(([name, c]) => {
-                  const up = c.status === 'up';
+                  // The backend reports up | degraded | down. Degraded (e.g. a
+                  // provider's circuit breaker is open) still serves traffic.
+                  const state = c.status === 'up' ? 'up' : c.status === 'degraded' ? 'degraded' : 'down';
+                  const detail = state !== 'up' && typeof c.detail === 'string' ? c.detail : undefined;
                   return (
                     <li key={name} className="flex items-center justify-between gap-4 px-4 py-3">
                       <span className="min-w-0">
                         {(KNOWN as readonly string[]).includes(name) ? t(`system.components.${name as (typeof KNOWN)[number]}`) : name}
+                        {detail && <span className="block break-words font-mono text-xs text-ink3">{detail}</span>}
                       </span>
                       <span className="flex shrink-0 items-center gap-4">
                         {c.responseTimeMs !== undefined && <span className="tnum text-sm text-ink3">{t('system.response', { ms: c.responseTimeMs })}</span>}
-                        <span className={`inline-flex w-24 items-center gap-1.5 text-sm font-medium ${up ? 'text-ok' : 'text-bad'}`}>
-                          <Icon name={up ? 'checkCircle' : 'alert'} size={15} />
-                          {up ? t('system.up') : t('system.down')}
+                        <span
+                          className={`inline-flex w-28 items-center gap-1.5 text-sm font-medium ${
+                            state === 'up' ? 'text-ok' : state === 'degraded' ? 'text-held' : 'text-bad'
+                          }`}
+                        >
+                          <Icon name={state === 'up' ? 'checkCircle' : 'alert'} size={15} />
+                          {t(`system.${state === 'degraded' ? 'componentDegraded' : state}`)}
                         </span>
                       </span>
                     </li>
